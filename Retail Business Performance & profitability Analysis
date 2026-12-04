@@ -1,0 +1,26 @@
+import pandas as pd
+
+data = {
+    'Category':['Furniture','Technology','Office','Furniture','Technology'],
+    'Sales':[500,1200,300,800,1500],
+    'Profit':[100,300,50,-100,400]
+}
+
+df = pd.DataFrame(data)
+
+print("RETAIL SALES ANALYSIS")
+print(df)
+
+print("\nTotal Sales:", df.Sales.sum())
+print("Total Profit:", df.Profit.sum())
+
+print("\nCategory Analysis:")
+print(df.groupby('Category')[['Sales','Profit']].sum())
+
+print("\nTop Category:")
+print(df.groupby('Category').Profit.sum().idxmax())
+
+print("\nLoss Making Records:")
+print(df[df.Profit < 0])
+
+print("\nAnalysis Completed!")
